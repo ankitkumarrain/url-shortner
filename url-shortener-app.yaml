@@ -1,0 +1,28 @@
+apiVersion: core.oam.dev/v1beta1
+kind: Application
+metadata:
+  name: url-shortener
+spec:
+  components:
+    - name: url-shortener
+      type: webservice
+      properties:
+        image: annirain1/url-shortener:v1
+        ports:
+          - port: 8080
+            expose: true
+      traits:
+        - type: scaler
+          properties:
+            replicas: 2
+  policies:
+    - name: dev-env
+      type: topology
+      properties:
+        clusters: ["local"]
+        namespace: "dev"
+    - name: prod-env
+      type: topology
+      properties:
+        clusters: ["local"]
+        namespace: "prod"
